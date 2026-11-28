@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Werkzeuge
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Lokale Laufzeit der Starter
+.venv/
+.python/
+.tools/
+.uv-cache/
+.cache/
+*.partial
+
+# Lokale Unterrichtsdaten und Modelle; nur die Ordnerplatzhalter werden versioniert.
+input/**
+!input/**/
+!input/**/.gitkeep
+output/**
+!output/**/
+!output/**/.gitkeep
+src/yolo_models/weights/**
+!src/yolo_models/weights/.gitkeep
+projects/
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Systemdateien und lokale Einstellungen
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*

@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "uv: Installation", "type": "process", "command": "uv", "args": ["sync", "--locked"], "problemMatcher": [] },
+    { "label": "GUI öffnen", "type": "process", "command": "uv", "args": ["run", "ki-gui"], "problemMatcher": [] },
+    { "label": "Training starten", "type": "process", "command": "uv", "args": ["run", "ki-train"], "problemMatcher": [] },
+    { "label": "Prüfungen", "type": "process", "command": "uv", "args": ["run", "pytest"], "problemMatcher": [] }
+  ]
+}

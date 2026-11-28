@@ -1,0 +1,10 @@
+# CPU-Einstellungen für eine kurze Lehrdemo; die Laufzeit hängt von den Daten ab.
+epochs: 15
+imgsz: 416
+batch: 4
+device: cpu
+workers: 0
+seed: 42
+patience: 10
+plots: true
+amp: false

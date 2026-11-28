@@ -1,0 +1,28 @@
+KI-Werkstatt
+Copyright (C) 2026 die jeweiligen Beitragsurheber der KI-Werkstatt.
+
+Der eigene Anwendungscode einschließlich der zugehörigen Start-, Build- und
+Installationsskripte steht unter der GNU Affero General Public License,
+Version 3 (SPDX: AGPL-3.0-only). Der vollständige Lizenztext liegt in LICENSE.
+Sie dürfen ihn gemäß dieser Lizenz verwenden, verändern und weitergeben.
+Es besteht keine Gewährleistung, soweit gesetzlich zulässig; Einzelheiten
+stehen in den Abschnitten 15 und 16 der Lizenz.
+
+Bei Weitergabe müssen der passende vollständige Quellcode und die für Build
+und Installation benötigten Skripte gemäß der Lizenz zugänglich sein. Bei
+einem veränderten, über ein Netzwerk nutzbaren Programm ist zusätzlich
+Abschnitt 13 zu beachten. Anleitung und Quellcodezugang: SOURCE_CODE.txt.
+
+Die Anwendung nutzt Qt, PySide6 und Shiboken dynamisch unter LGPL-3.0.
+Copyright The Qt Company Ltd. und die weiteren jeweiligen Beitragsurheber.
+Die vollständigen Texte von LGPL-3.0 und GPL-3.0 liegen unter
+third_party/licenses/. Die Bibliotheken dürfen ausgetauscht werden;
+Reverse Engineering zur Fehlersuche an Bibliotheksänderungen wird erlaubt.
+
+Drittanbieter, vortrainierte Modelle, Schriften und Daten behalten ihre
+eigenen Lizenzen. Originale Urheber-, Lizenz- und Haftungshinweise bleiben
+erhalten; siehe THIRD_PARTY_NOTICES.txt und third_party/.
+Die Projektlizenz lizenziert nicht automatisch vom Nutzer importierte
+Bilder, Modelle oder allein mit dem Programm erzeugte Ausgaben um.
+Mit den YOLO-Gewichten von Ultralytics trainierte Modelle unterliegen
+nach Auffassung von Ultralytics deren Lizenz (AGPL-3.0 oder Enterprise).

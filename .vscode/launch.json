@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "GUI öffnen",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "ki_local",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Training starten",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "yolo_models.train",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+KI-WERKSTATT – QUELLCODE, EINRICHTUNG UND BIBLIOTHEKSAUSTAUSCH
+
+Anwendungsquellen: https://github.com/tobijth/ki-unterricht-lokal
+Lizenz: AGPL-3.0-only; vollständiger Text in LICENSE.
+
+1. PASSENDEN ANWENDUNGSQUELLCODE WEITERGEBEN
+
+Ein Release besteht aus dem Wheel UND dem gleichzeitig aus demselben
+Quellstand gebauten Quellarchiv (.tar.gz). Beide unter demselben Download
+zugänglich machen. Das Quellarchiv enthält src/, configs/, pyproject.toml,
+uv.lock, die Starter, Tests, QA- und Buildskripte und die Lizenzhinweise.
+Auch lokale Änderungen müssen im mitgegebenen Quellstand enthalten sein.
+Ein Link auf den wechselnden Hauptbranch ersetzt diesen Quellstand nicht.
+
+Bauen aus dem entpackten Quellarchiv (mit uv):
+  uv sync --locked
+  uv run pytest
+  uv build
+  uv run python qa/package_check.py dist/<Dateiname>.whl --source dist/<Dateiname>.tar.gz
+
+Den Lizenzexport (siehe Abschnitt 3) auf jeder Zielplattform erzeugen und
+mit beiden Artefakten bereitstellen.
+Die Programmarchive enthalten keine fremden Laufzeit-Binärpakete, keine
+Modellgewichte, Bilder oder Trainingsdaten. Die Starter richten die
+Abhängigkeiten separat beim Empfänger ein.
+
+2. BIBLIOTHEKEN AUSTAUSCHEN
+
+Qt/PySide6/Shiboken werden als dynamische Bibliotheken aus .venv/ geladen.
+Es gibt keine Signaturprüfung oder technische Sperre gegen angepasste,
+schnittstellenkompatible Bibliotheken. Reverse Engineering zur Fehlersuche
+an solchen Änderungen ist gestattet. LGPL-3.0 und GPL-3.0 liegen vollständig
+unter third_party/licenses/ bei.
+
+Programm schließen, .venv/ sichern und ein passendes eigenes Wheel bauen.
+In der entpackten Anwendung mit einem vorhandenen uv installieren:
+  uv pip install --python .venv/bin/python --reinstall --no-deps /Pfad/eigenes.whl
+Windows: als Pythonpfad .venv\Scripts\python.exe verwenden.
+PySide6-Essentials und Shiboken müssen zueinander und zur Qt-Version passen.
+Auch zugehörige Qt-Bibliotheken, Plugins und deren Abhängigkeiten austauschen.
+
+Zum Starten der angepassten Umgebung anschließend direkt Python aufrufen:
+  .venv/bin/python -m ki_local
+Windows: .venv\Scripts\python.exe -m ki_local
+Im entpackten Programmordner arbeiten. Die normalen Starter synchronisieren
+uv.lock erneut und könnten einen bewussten Bibliotheksaustausch rückgängig
+machen. Für dauerhafte Änderungen alternativ pyproject.toml anpassen und
+einen eigenen Lockstand erzeugen. Es werden keine privaten Schlüssel benötigt.
+
+3. DRITTANBIETERQUELLEN UND EINE FERTIGE LAUFZEIT
+
+Originalhinweise der geprüften Pakete: third_party/licenses/.
+Versionen, Credits, Originalpfade, Prüfsummen: third_party/components.json.
+Eine Bestandsaufnahme der tatsächlich installierten Umgebung erzeugen mit:
+  python -m ki_local --export-licenses PFAD_ZU_NEUEM_ORDNER
+Das funktioniert ohne GUI und ohne Netzwerk. Der Export enthält vorhandene
+Originalhinweise und die tatsächlichen Paketversionen, keinen Quellcode.
+
+Die installierte PySide6-, Shiboken- und Qt-Version steht im Export und im
+Lizenzdialog. Offizielle Quellcode-Einstiege und Buildanleitungen:
+  https://download.qt.io/official_releases/QtForPython/
+  https://code.qt.io/pyside/pyside-setup.git/
+  https://download.qt.io/archive/qt/
+  https://doc.qt.io/qtforpython-6/building_from_source/index.html
+  https://doc.qt.io/qt-6/build-sources.html
+Qt-Quellen mit dem zur Binärdatei passenden Release/Tag verwenden, nicht
+automatisch die jüngste Version. Für eingebundene Drittkomponenten gelten
+deren Originalhinweise; Qt dokumentiert sie und deren Quellherkunft hier:
+  https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+Weitere Quellen:
+  Ultralytics: https://github.com/ultralytics/ultralytics
+  THOP: https://github.com/ultralytics/thop
+  OpenCV-Python: https://github.com/opencv/opencv-python
+  FFmpeg: https://ffmpeg.org/download.html#get-sources
+  certifi (MPL, einschließlich CA-Datei): https://github.com/certifi/python-certifi
+  CPython: https://www.python.org/downloads/source/
+  Python-Standalone-Build: https://github.com/astral-sh/python-build-standalone
+  uv: https://github.com/astral-sh/uv
+Weitere Paketquellen sind in third_party/components.json verzeichnet.
+
+Eine bereits initialisierte .venv/, .python/ oder .tools/ ist KEIN Bestandteil
+dieser Programm-Releases. Wer diese Verzeichnisse selbst weitergibt, muss die
+zusätzlichen Pflichten für die konkreten Binärdateien erfüllen: passende
+vollständige Bibliotheksquellen einschließlich Änderungen und Buildskripten
+bereitstellen, originale native Hinweise/SBOMs der Zielplattform erhalten
+und Austauschbarkeit ermöglichen. Das betrifft unter anderem Qt, FFmpeg,
+Python-Standalone, uv und deren eingebundene Bibliotheken sowie MPL-Dateien.
+Der vorhandene Linux-Nachweis deckt andere Binärpakete nicht vollständig ab.
+Ein bloßer Upstream-Link oder dieser Lizenzexport ersetzt diese Quellen nicht.
+Hier wird kein unbefristetes oder dreijähriges schriftliches Quellcodeangebot
+für fremde Binärdateien abgegeben.
